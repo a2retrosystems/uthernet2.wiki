@@ -71,7 +71,7 @@ Note that at this point your Apple // uses three connections simultaneously !
 
 Enter `ls .`
 
-You should see a file named A2
+You should see a file named `A2`
 
 Enter `read a2`
 
