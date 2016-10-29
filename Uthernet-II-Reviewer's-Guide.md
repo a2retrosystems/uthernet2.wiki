@@ -83,4 +83,4 @@ Enter `exit`
 
 ###Remark
 
-The simultaneous connections of Contiki and VEDRIVE are possible because because both follow the [[W5100 Shared Access]] conventions.
+The simultaneous connections of Contiki and VEDRIVE are possible because both follow the [[W5100 Shared Access]] conventions.
