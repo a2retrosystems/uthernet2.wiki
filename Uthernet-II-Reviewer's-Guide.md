@@ -1,4 +1,4 @@
-###At your PC
+### At your PC
 
 Install `ADTPro 2.0.2`
 
@@ -12,7 +12,7 @@ Run `adtpro.bat` from the ADTPro directory
 
 Click on the `Ethernet` icon
 
-###At your Apple //
+### At your Apple //
 
 Make the disk image `VDRIVE-2.0.2.DSK` on the PC in the ADTPro disks directory accessible from your Apple //
 
@@ -56,7 +56,7 @@ Press `Ctrl-C`
 
 From the ProDOS selector run `TELNETD.SYSTEM`
 
-###At your PC
+### At your PC
 
 Connect to the IP address given on the Apple // using a Telnet client, i.e. PuTTY in Telnet(!) mode
 
@@ -81,6 +81,6 @@ Enter `rm a2`
 
 Enter `exit`
 
-###Remark
+### Remark
 
 The simultaneous connections of Contiki and VEDRIVE are possible because both follow the [[W5100 Shared Access]] conventions.
