@@ -6,9 +6,53 @@ Download the latest [Rasbian image](https://www.raspberrypi.org/downloads/raspbi
 
 Eject the microSD card and insert it again to have the new file system (named `boot`) recognized. Create an empty file named `ssh` (without any file name extension) in the root directory of that `boot` file system. Unmount the file system, eject the microSD card once more and insert it into the RPi.
 
-The RPi has to be connected onetime with an Ethernet cable to your network. You need to know the IP address it gets from your DHCP server. There are two options to learn the IP address:
-* Your DHCP server (usually running on your WAN router) allows you to look up the IP addresses it has provided. The RPi should show up as `raspberrypi`.
+The RPi has to be connected onetime with an Ethernet cable to your network. You need to know the IPv4 address it gets from your DHCP server. There are two options to learn that IPv4 address:
+* Your DHCP server (usually running on your WAN router) allows you to look up the IPv4 addresses it has provided. The RPi should show up as `raspberrypi`.
 * You attach a display onetime to the HDMI port of the RPi. At the end of the boot the RPi displays a message saying `My IP address is <addr>`.
 
-After you powered up the RPi and know its IP address you connect to that IP with a SSH client. On Windows this is best done with [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
+After you powered up the RPi and know its IPv4 address you connect to that address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
 
+In order to connect the RPi to your WiFi network enter
+
+```
+sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
+```
+
+Add the lines below (replacing `<my_ssid>` and `<my_password>` with your values of course)
+
+```
+network={
+    ssid="<my_ssid>"
+    psk="<my_password>"
+}
+```
+
+Save the file with `Ctrl-O` and quit nano with `Ctrl-X`. Then activate your change with
+
+```
+sudo wpa_cli reconfigure
+```
+
+Wait a few seconds to allow the RPi to join your WiFi. Then enter
+
+```
+ifconfig wlan0
+```
+
+The output needs to contain an IPv4 address after `inet addr`. Open a second SSH connection to that address and login. Now you're done with the Ethernet connection. Close the first SSH connection and disconnect the Ethernet cable.
+
+It's a good idea to note down the WiFi IPv4 address of the RPi for further SSH connections.
+
+Now finalize the general RPi setup by entering
+
+```
+sudo raspi-config
+```
+
+Choose `Advanced Options` and then `Expand Filesystem`. Choose to reboot now when asked so. Wait for the reboot, connect and login again. Then enter
+
+```
+df -h
+```
+
+The line with `/dev/root` needs to show a size roughly matches the size of the microSD card.
