@@ -55,4 +55,4 @@ Choose `Advanced Options` and then `Expand Filesystem`. Choose to reboot now whe
 df -h
 ```
 
-The line with `/dev/root` needs to show a size roughly matches the size of the microSD card.
+The line `/dev/root` needs to show a `Size` roughly matching the size of the microSD card.
