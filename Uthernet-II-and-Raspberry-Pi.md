@@ -1,6 +1,6 @@
 ### General Headless Setup
 
-You need a microSD card that has a single FAT32 partition. If you have used a microSD card for a RPi before then it is **not** in a usable state. Rather you need to remove the existing partitions and replace them with a new single one. On Windows this can be done using the command line tool `diskpart` that comes with Windows.
+You need a microSD card that has a single FAT32 partition. If you have used a microSD card in a RPi before then it is **not** in a usable state. Rather you need to remove the existing partitions and replace them with a new single one. On Windows this can be done using the command line tool `diskpart` that comes with Windows.
 
 Download the latest [Rasbian image](https://www.raspberrypi.org/downloads/raspbian/). At the time of writing this is _Jessie Lite from 2017-04-10_. Use [Etcher](https://etcher.io/) to Flash the Rasbian image to the microSD card.
 
@@ -33,7 +33,7 @@ Save the file with `Ctrl-O` and quit nano with `Ctrl-X`. Then activate your chan
 sudo wpa_cli reconfigure
 ```
 
-Wait a few seconds to allow the RPi to join your WiFi. Then enter
+Wait a few seconds to allow the RPi to join your WiFi network. Then enter
 
 ```
 ifconfig wlan0
