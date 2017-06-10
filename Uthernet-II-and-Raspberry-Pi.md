@@ -121,8 +121,22 @@ sudo reboot
 
 Further information [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp)
 
-### Telnet Server
+### Linux Shell Access
 
 ```
 sudo apt-get install telnetd
 ```
+
+```
+nano .profile
+```
+
+Add lines
+
+```
+if [ "$TERM" = "vt100" ]; then
+    export LANG=C
+fi
+```
+
+Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases)
