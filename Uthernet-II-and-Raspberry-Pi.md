@@ -10,7 +10,7 @@ The RPi has to be connected onetime with an Ethernet cable to your network. You 
 * Your DHCP server (usually running on your WAN router) allows you to look up the IPv4 addresses it has provided. The RPi should show up as `raspberrypi`.
 * You attach a display onetime to the HDMI port of the RPi. At the end of the boot the RPi displays a message saying `My IP address is <addr>`.
 
-After you powered up the RPi and know its IPv4 address you connect to that address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
+After you powered on the RPi and know its IPv4 address you connect to that address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
 
 In order to connect the RPi to your WiFi network enter
 
@@ -27,7 +27,7 @@ network={
 }
 ```
 
-Save the file with `Ctrl-O` and quit nano with `Ctrl-X`. Then activate your change with
+Save the file with `Ctrl-O`, `Enter` and quit nano with `Ctrl-X`. Then activate your change with
 
 ```
 sudo wpa_cli reconfigure
@@ -56,3 +56,67 @@ df -h
 ```
 
 The line `/dev/root` needs to show a `Size` roughly matching the size of the microSD card.
+
+Note: Like every computer running Linux the RPi doesn't like to be just powered off. So either get into the habit of shutting it down cleanly via `sudo halt` or simply keep it powered on all of the time. If you consider both options as a no-go then at least make sure to backup your microSD card after you have configured everything your way. On Windows this can be done using [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/files/latest/download).
+
+### Wireless Bridge
+
+```
+sudo apt-get install parprouted dhcp-helper
+```
+
+```
+sudo systemctl disable dhcpcd
+```
+
+```
+sudo nano /etc/sysctl.d/local.conf
+```
+
+Remove `#` from line
+
+```
+net.ipv4.ip_forward=1
+```
+
+```
+sudo nano /etc/default/dhcp-helper
+```
+
+Change single line into
+
+```
+DHCPHELPER_OPTS="-b wlan0"
+```
+
+```
+sudo nano /etc/network/interfaces
+```
+
+Replace content with
+
+```
+auto lo
+iface lo inet loopback
+
+auto eth0
+allow-hotplug eth0
+iface eth0 inet manual
+
+auto wlan0
+allow-hotplug wlan0
+iface wlan0 inet dhcp
+wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
+  post-up /usr/sbin/parprouted eth0 wlan0
+  post-down /usr/bin/killall /usr/sbin/parprouted
+  # clone the dhcp-allocated IP to eth0 so dhcp-helper will relay for the correct subnet
+  post-up /sbin/ip addr add $(/sbin/ip addr show wlan0 | perl -wne 'm|^\s+inet (.*)/| && print $1')/32 dev eth0
+  post-down /sbin/ifdown eth0
+```
+
+Reboot with
+```
+sudo reboot
+```
+
+Further information [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp)
