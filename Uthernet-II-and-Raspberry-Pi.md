@@ -18,7 +18,7 @@ In order to connect the RPi to your WiFi network enter
 sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
 ```
 
-Add the lines below (replacing `<my_ssid>` and `<my_password>` with your values of course)
+Add the lines below (replacing `<my_ssid>` and `<my_password>` with your values of course).
 
 ```
 network={
@@ -27,7 +27,7 @@ network={
 }
 ```
 
-Save the file with `Ctrl-O`, `Enter` and quit nano with `Ctrl-X`. Then activate your change with
+Save the file with `Ctrl-O`, `Enter` and exit nano with `Ctrl-X`. Then activate your change with
 
 ```
 sudo wpa_cli reconfigure
@@ -57,43 +57,59 @@ df -h
 
 The line `/dev/root` needs to show a `Size` roughly matching the size of the microSD card.
 
+Finally bring your list of software repositories up to date with
+
+```
+sudo apt-get update
+```
+
 **Note**: Like every computer running Linux the RPi doesn't like to be just powered off. So either get into the habit of shutting it down cleanly via `sudo halt` or simply keep it powered on all of the time. If you consider both options as a no-go then at least make sure to backup your microSD card after you have configured everything your way. On Windows this can be done using [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/files/latest/download).
 
 ### Wireless Bridge
+
+First install the _Proxy ARP & Route Daemon_ and a DHCP Relay Agent with
 
 ```
 sudo apt-get install parprouted dhcp-helper
 ```
 
+Jessie comes with the new network manager _DHCP Client Daemon_ (DHCPCD) that is unfortunately incompatible with the usual way to configure the network (incl. setting up a wireless bridge). Fortunately there's usually no need at all for DHCPCD so turn it off by entering 
+
 ```
 sudo systemctl disable dhcpcd
 ```
 
+In order to activate IPv4 traffic forwarding in the Linux Kernel enter
+ 
 ```
 sudo nano /etc/sysctl.d/local.conf
 ```
 
-Remove `#` from line
+Remove the `#` from the line below, then save and exit.
 
 ```
 net.ipv4.ip_forward=1
 ```
 
+Now configure the DHCP Relay Agent with
+
 ```
 sudo nano /etc/default/dhcp-helper
 ```
 
-Change single line into
+Change the single line into the one below to have it contact your DHCP server via broadcasts on your WiFi network, then save and exit.
 
 ```
 DHCPHELPER_OPTS="-b wlan0"
 ```
 
+Then reconfigure your network setup by entering
+
 ```
 sudo nano /etc/network/interfaces
 ```
 
-Replace content with
+Delete the **whole** content, `copy` the content below into your clipboard and `paste` it into SSH client, then save and exit. 
 
 ```
 auto lo
@@ -114,10 +130,15 @@ wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
   post-down /sbin/ifdown eth0
 ```
 
-Reboot with
+Finally reboot with
+
 ```
 sudo reboot
 ```
+
+Now use an Ethernet cable to connect your Apple II directly to your RPi. Apple II TCP/IP software behave like it is directly connected ???
+
+Download from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases)
 
 Further information [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp)
 
