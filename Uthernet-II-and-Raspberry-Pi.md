@@ -109,7 +109,7 @@ Then reconfigure your network setup by entering
 sudo nano /etc/network/interfaces
 ```
 
-Delete the **whole** content, `copy` the content below into your clipboard and `paste` it into SSH client, then save and exit. 
+Delete the **whole** content, `copy` the content below into your clipboard and `paste` it into the SSH client, then save and exit. 
 
 ```
 auto lo
