@@ -136,11 +136,11 @@ Finally reboot with
 sudo reboot
 ```
 
-Now use an Ethernet cable to connect your Apple II directly to your RPi. Apple II TCP/IP software behave like it is directly connected ???
+Now use an Ethernet cable to connect your Apple II directly to your RPi.
 
-Download from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases)
+Apple II TCP/IP software behaves like it is directly connected to your Ethernet network. Check it out with the Contiki web browser. Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible from your Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`.
 
-Further information [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp)
+You can find background information on the wireless bridge on [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp).
 
 ### Linux Shell Access
 
