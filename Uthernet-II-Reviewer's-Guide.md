@@ -12,9 +12,9 @@ Run `adtpro.bat` from the ADTPro directory
 
 Click on the `Ethernet` icon
 
-### At your Apple //
+### At your Apple II
 
-Make the disk image `VDRIVE-2.0.2.DSK` on the PC in the ADTPro disks directory accessible from your Apple //
+Make the disk image `VDRIVE-2.0.2.DSK` on the PC in the ADTPro disks directory accessible from your Apple II
 
 Run `VEDRIVE.SETUP` and enter the IP address given on the PC in the ADTPro window title
 
@@ -58,13 +58,13 @@ From the ProDOS selector run `TELNETD.SYSTEM`
 
 ### At your PC
 
-Connect to the IP address given on the Apple // using a Telnet client, i.e. PuTTY in Telnet(!) mode
+Connect to the IP address given on the Apple II using a Telnet client, i.e. PuTTY in Telnet(!) mode
 
 You should see a `Contiki>` prompt
 
 Enter `wget www.a2retrosystems.com | write a2`
 
-Note that at this point your Apple // uses three connections simultaneously !
+Note that at this point your Apple II uses three connections simultaneously !
 - To your Telnet client (managed by Contiki)
 - To the a2RetroSystems web server (managed by Contiki)
 - To the ADTPro Virtual Disk server (managed by VEDRIVE)
