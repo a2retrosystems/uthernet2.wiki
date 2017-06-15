@@ -144,9 +144,13 @@ You can find background information on the wireless bridge on [Bridging Network 
 
 ### Linux Shell Access
 
+The Apple II can't support the strong encryption used by SSH. Therefore you have to enable unencrypted shell access by entering
+
 ```
 sudo apt-get install telnetd
 ```
+
+Set 7-bit ASCII 
 
 ```
 nano .profile
@@ -160,4 +164,28 @@ if [ "$TERM" = "vt100" ]; then
 fi
 ```
 
-Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases)
+Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases) and make the disk image accessible from your Apple II. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
+
+You can use the shell access for two types things:
+
+* Local administration of the RPi
+
+    * Regular clean shutdown via `sudo halt`
+
+    * Basically everything explained here
+
+    * Run the _Midnight Commander_:
+
+        First install it with `sudo apt-get install mc`. Run it with `mc`. Use `ESC`+`1` to `ESC`+`0` for F1 to F10.
+
+* Remote access
+
+    * Access other Linux computers with `ssh <hostname>`.
+
+    * Surf the web with [w3m](http://w3m.sourceforge.net/):
+
+        First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
+
+    * Read and write emails with `Mutt` or `Alpine`.
+
+You can find background information on [Telnet65](https://github.com/oliverschmidt/ip65/wiki/Telnet65).
