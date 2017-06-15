@@ -182,7 +182,7 @@ You can use the shell access for two types things:
 
     * Access other Linux computers with `ssh <hostname>`.
 
-    * Surf the web with [w3m](http://w3m.sourceforge.net/):
+    * Surf the web with `w3m`:
 
         First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
 
