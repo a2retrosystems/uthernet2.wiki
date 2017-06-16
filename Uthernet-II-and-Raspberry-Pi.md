@@ -180,17 +180,17 @@ RPi shell access use cases fall into two categories:
 
 * Access to remote resources like
 
-    * Shell access to other Linux computers requiring strong encryption with `ssh <hostname>`.
+    * Shell access to other Linux computers requiring strong encryption with `ssh <hostname>`
 
     * Surf the web with _w3m_:
 
         First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
 
-    * Download files from the web with `wget <url>`.
+    * Download files from the web with `wget <url>`
 
-    * Read and write emails with _Mutt_ or _Alpine_.
+    * Read and write emails with _Mutt_ or _Alpine_
 
-    * Read and write Usenet articles with _tin_ or _slrn_.
+    * Read and write Usenet articles with _tin_ or _slrn_
 
 You can find background information on [Telnet65](https://github.com/oliverschmidt/ip65/wiki/Telnet65).
 
