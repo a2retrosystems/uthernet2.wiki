@@ -172,7 +172,7 @@ You can use the shell access for two types things:
 
     * Regular clean shutdown via `sudo halt`
 
-    * Basically everything explained here
+    * Basically everything explained in this page
 
     * Run the _Midnight Commander_:
 
@@ -187,5 +187,7 @@ You can use the shell access for two types things:
         First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
 
     * Read and write emails with `Mutt` or `Alpine`.
+
+    * Read ans write usenet articles with `tin` or `slrn`.
 
 You can find background information on [Telnet65](https://github.com/oliverschmidt/ip65/wiki/Telnet65).
