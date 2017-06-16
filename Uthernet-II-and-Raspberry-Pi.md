@@ -182,12 +182,12 @@ You can use the shell access for two types things:
 
     * Access other Linux computers with `ssh <hostname>`.
 
-    * Surf the web with `w3m`:
+    * Surf the web with _w3m_:
 
         First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
 
-    * Read and write emails with `Mutt` or `Alpine`.
+    * Read and write emails with _Mutt_ or _Alpine_.
 
-    * Read ans write usenet articles with `tin` or `slrn`.
+    * Read and write usenet articles with _tin_ or _slrn_.
 
 You can find background information on [Telnet65](https://github.com/oliverschmidt/ip65/wiki/Telnet65).
