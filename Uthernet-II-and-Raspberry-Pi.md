@@ -144,19 +144,19 @@ You can find background information on the wireless bridge on [Bridging Network 
 
 ### Linux Shell Access
 
-The Apple II can't support the strong encryption used by SSH. Therefore you have to enable unencrypted shell access by entering
+The Apple II can't support the strong encryption used by SSH. Therefore you have to enable unencrypted shell access via Telnet by entering
 
 ```
 sudo apt-get install telnetd
 ```
 
-Set 7-bit ASCII 
+Limit the output to a VT100 terminal to 7-bit ASCII characters with 
 
 ```
 nano .profile
 ```
 
-Add lines
+Add the following lines.
 
 ```
 if [ "$TERM" = "vt100" ]; then
@@ -166,28 +166,78 @@ fi
 
 Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases) and make the disk image accessible from your Apple II. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
 
-You can use the shell access for two types things:
+RPi shell access use cases fall into two categories:
 
-* Local administration of the RPi
+* Local tasks on the RPi like
 
     * Regular clean shutdown via `sudo halt`
 
-    * Basically everything explained in this page
+    * Almost everything explained on this page
 
     * Run the _Midnight Commander_:
 
         First install it with `sudo apt-get install mc`. Run it with `mc`. Use `ESC`+`1` to `ESC`+`0` for F1 to F10.
 
-* Remote access
+* Access to remote resources like
 
-    * Access other Linux computers with `ssh <hostname>`.
+    * Shell access to other Linux computers requiring strong encryption with `ssh <hostname>`.
 
     * Surf the web with _w3m_:
 
         First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
 
+    * Download files from the web with `wget <url>`.
+
     * Read and write emails with _Mutt_ or _Alpine_.
 
-    * Read and write usenet articles with _tin_ or _slrn_.
+    * Read and write Usenet articles with _tin_ or _slrn_.
 
 You can find background information on [Telnet65](https://github.com/oliverschmidt/ip65/wiki/Telnet65).
+
+### SAMBA
+
+```
+sudo apt-get install samba
+```
+
+```
+sudo smbpasswd -a pi
+raspberry
+raspberry
+```
+
+```
+sudo nano /etc/samba/smb.conf`
+```
+
+```
+[homes]
+   browseable = yes
+   read only = no
+```
+
+```
+sudo systemctl restart smbd
+```
+
+### Virtual ProDOS Drive
+
+```
+sudo apt-get install oracle-java7-jdk
+```
+
+```
+sudo apt-get install xvfb
+```
+
+```
+wget -O ADTPro-2.0.2.tar.gz https://sourceforge.net/projects/adtpro/files/adtpro/ADTPro-2.0.2/ADTPro-2.0.2.tar.gz/download
+```
+
+```
+tar -xf ADTPro-2.0.2.tar.gz
+```
+
+```
+ADTPro-2.0.2/adtpro.sh headless ethernet
+```
