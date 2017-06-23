@@ -212,7 +212,6 @@ sudo nano /etc/samba/smb.conf`
 
 ```
 [homes]
-   browseable = yes
    read only = no
 ```
 
