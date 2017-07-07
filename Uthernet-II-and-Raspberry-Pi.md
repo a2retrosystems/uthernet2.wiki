@@ -138,7 +138,7 @@ sudo reboot
 
 Now use an Ethernet cable to connect your Apple II directly to the RPi.
 
-Apple II TCP/IP software behaves like it were directly connected to your Ethernet network. Check it out with the Contiki web browser. Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible from your Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`.
+Apple II TCP/IP software behaves like it were directly connected to your Ethernet network. Check it out with the Contiki web browser. Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible from your enhanced //e or IIgs. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`.
 
 You can find background information on the wireless bridge on [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp).
 
@@ -164,7 +164,7 @@ if [ "$TERM" = "vt100" ]; then
 fi
 ```
 
-Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases) and make the disk image accessible from your Apple II. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
+Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases) and make the disk image accessible from your enhanced //e or IIgs. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
 
 RPi shell access use cases fall into two categories:
 
@@ -194,11 +194,15 @@ RPi shell access use cases fall into two categories:
 
 You can find background information on [Telnet65](https://github.com/oliverschmidt/ip65/wiki/Telnet65).
 
-### SAMBA
+### File Access
+
+Sooner or later you want to have access to the files on the RPi. From Windows this is best done using the SMB protocol. First install SAMBA with
 
 ```
 sudo apt-get install samba
 ```
+
+Then allow the user `pi` to access files via the SMB protocol with
 
 ```
 sudo smbpasswd -a pi
@@ -206,18 +210,28 @@ raspberry
 raspberry
 ```
 
+SAMBA has __many__ configuration options. However for the minimal setup enter
+
 ```
 sudo nano /etc/samba/smb.conf`
 ```
+
+Change in the already existing section `[homes]` the already existing parameter `read only` from `yes` to `no`.
 
 ```
 [homes]
    read only = no
 ```
 
+Save and exit. Then activate your change with
+
 ```
 sudo systemctl restart smbd
 ```
+
+On Windows enter `\\<IPv4 address of the RPi>\pi` in your Run or Search box. When asked for the credential to connect with enter `<IPv4 address of the RPi>\pi` as user and `raspberry` as password. Now you have access to the directory `/home/pi`on the RPi.
+
+You can map a drive letter to `\\<IPv4 address of the RPi>\pi` and use the _Windows Credential Manager_ store the credential for future one-click access.
 
 ### Virtual ProDOS Drive
 
