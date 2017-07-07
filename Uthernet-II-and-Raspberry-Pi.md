@@ -213,7 +213,7 @@ raspberry
 SAMBA has __many__ configuration options. However for the minimal setup enter
 
 ```
-sudo nano /etc/samba/smb.conf`
+sudo nano /etc/samba/smb.conf
 ```
 
 Change in the already existing section `[homes]` the already existing parameter `read only` from `yes` to `no`.
