@@ -229,7 +229,7 @@ Save and exit. Then activate your change with
 sudo systemctl restart smbd
 ```
 
-On Windows enter `\\<IPv4 address of the RPi>\pi` in your Run or Search box. When asked for the credential to connect with enter `<IPv4 address of the RPi>\pi` as user and `raspberry` as password. Now you have access to the directory `/home/pi`on the RPi.
+On Windows enter `\\<IPv4 address of the RPi>\pi` in your _Run_ or _Search_ box. When asked for the credential to connect with enter `<IPv4 address of the RPi>\pi` as user and `raspberry` as password. Now you have access to the directory `/home/pi`on the RPi.
 
 You can map a drive letter to `\\<IPv4 address of the RPi>\pi` and use the _Windows Credential Manager_ store the credential for future one-click access.
 
