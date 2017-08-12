@@ -254,3 +254,35 @@ tar -xf ADTPro-2.0.2.tar.gz
 ```
 ADTPro-2.0.2/adtpro.sh headless ethernet
 ```
+
+### Autostart Virtual ProDOS Drive
+
+```
+sudo nano /lib/systemd/system/adtpro.service
+```
+
+```
+[Unit]
+Description=ADTPro Virtual Ethernet Drive
+After=multi-user.target
+
+[Service]
+Type=idle
+ExecStart=/home/pi/ADTPro-2.0.2/adtpro.sh headless ethernet
+
+[Install]
+WantedBy=multi-user.target
+```
+
+```
+sudo chmod 644 /lib/systemd/system/adtpro.service
+sudo systemctl enable adtpro.service
+```
+
+```
+sudo systemctl start adtpro.service
+```
+
+```
+systemctl status adtpro.service
+```
