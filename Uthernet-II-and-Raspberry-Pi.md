@@ -255,11 +255,15 @@ tar -xf ADTPro-2.0.2.tar.gz
 ADTPro-2.0.2/adtpro.sh headless ethernet
 ```
 
-### Autostart Virtual ProDOS Drive
+### Virtual ProDOS Drive Service
+
+You may want to run the Virtual ProDOS Drive every time you power on the RPi. This best done by starting it as a systemd service. First create the service unit by entering
 
 ```
 sudo nano /lib/systemd/system/adtpro.service
 ```
+
+Enter the following lines, then save and exit.
 
 ```
 [Unit]
