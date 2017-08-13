@@ -231,7 +231,7 @@ sudo systemctl restart smbd
 
 On Windows enter `\\<IPv4 address of the RPi>\pi` in your _Run_ or _Search_ box. When asked for the credential to connect with enter `<IPv4 address of the RPi>\pi` as user and `raspberry` as password. Now you have access to the directory `/home/pi`on the RPi.
 
-You can map a drive letter to `\\<IPv4 address of the RPi>\pi` and use the _Windows Credential Manager_ store the credential for future one-click access.
+You can map a drive letter to `\\<IPv4 address of the RPi>\pi` and use the _Windows Credential Manager_ to store the credential for future one-click access.
 
 ### Virtual ProDOS Drive
 
@@ -257,7 +257,7 @@ ADTPro-2.0.2/adtpro.sh headless ethernet
 
 ### Virtual ProDOS Drive Service
 
-You may want to run the Virtual ProDOS Drive every time you power on the RPi. This best done by starting it as a systemd service. First create the service unit by entering
+You may want to automatically run the Virtual ProDOS Drive every time you power on the RPi. This is best done by starting it as a systemd service. First create the service unit by entering
 
 ```
 sudo nano /lib/systemd/system/adtpro.service
@@ -278,14 +278,20 @@ ExecStart=/home/pi/ADTPro-2.0.2/adtpro.sh headless ethernet
 WantedBy=multi-user.target
 ```
 
+Now enable the service with
+
 ```
 sudo chmod 644 /lib/systemd/system/adtpro.service
 sudo systemctl enable adtpro.service
 ```
 
+Instead of rebooting you can start the service right away with
+
 ```
 sudo systemctl start adtpro.service
 ```
+
+To check if the service runs as expected enter
 
 ```
 systemctl status adtpro.service
