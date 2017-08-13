@@ -235,25 +235,43 @@ You can map a drive letter to `\\<IPv4 address of the RPi>\pi` and use the _Wind
 
 ### Virtual ProDOS Drive
 
+You can run the _Apple Disk Transfer ProDOS_ (ADTPro) server on the RPi. Beside transferring disks with the traditional ADTPro client it allows to create a [Virtual Drive](http://adtpro.sourceforge.net/vdrive.html). The Virtual Drive for the Uthernet II offloads the TCP/IP processing from your Apple II. This allows the driver code to be small enough to load right into ProDOS (replacing there the Disk II driver code).
+
+The ADTPro server is written in Java so to install a Java SE run-time enter
+
 ```
 sudo apt-get install oracle-java7-jdk
 ```
+
+The ADTPro server is a GUI program that when running on Linux requires an X11 display - which Jessie Lite doesn't offer. Therefore install a virtual (invisible) X11 display with
 
 ```
 sudo apt-get install xvfb
 ```
 
+Then download the ADTPro 2.0.2 archive (or a later version) by entering
+
 ```
 wget -O ADTPro-2.0.2.tar.gz https://sourceforge.net/projects/adtpro/files/adtpro/ADTPro-2.0.2/ADTPro-2.0.2.tar.gz/download
 ```
 
+Finally unpack the ADTPro archive with
+ 
 ```
 tar -xf ADTPro-2.0.2.tar.gz
 ```
 
+Now you can start the ADTPro server (using the invisible display) by entering
+
 ```
 ADTPro-2.0.2/adtpro.sh headless ethernet
 ```
+
+Make the disk image `ADTPro-2.0.2/dsks/VDRIVE-2.0.2.DSK` accessible from your Apple II. If doing so usually involves Windows you can access the disk image using the [File Access](#file-access). First run `VEDRIVE.SETUP` and enter the IPv4 address of the RPi when asked for the ADTPRO SERVER ADDRESS. Then run `VEDRIVE` to actually load the Virtual Ethernet Drive driver code. Now you have two virtual ProDOS drives in slot 1. They are mapped to the disk images `ADTPro-2.0.2/disks/Virtual.po` and `ADTPro-2.0.2/disks/Virtual2.po`.
+
+The ADTPro server isn't designed to allow for easy "mounting" of different virtual drive disk images. Therefore it's best to replace the 800kB images with 32MB images and consider them as virtual hard disks. From Windows this is best done using [CiderPress](http://a2ciderpress.com/) and the [File Access](#file-access) which allows you to easily add content to the virtual hard disks too.
+
+You can find background information on [Virtual Ethernet Drive](http://adtpro.sourceforge.net/vedrive.html).
 
 ### Virtual ProDOS Drive Service
 
