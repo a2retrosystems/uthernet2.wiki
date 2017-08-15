@@ -1,4 +1,8 @@
-### General Headless Setup
+The Uthernet II and the Raspberry Pi form a great team. Maybe you own an Uthenet II and are looking for ways to expand its capabilities. Or maybe you are interested in the Apple II & Raspberry Pi combo and are looking for a way to connect them in a more straightforward way than with two serial interfaces, two serial cables and two USB-2-Serial dongles.
+
+The following chapters will lead you step-by-step to fully leverage the potential of combining the Uthernet II with the Raspberry Pi. They presume that the Raspberry Pi (RPi) has either an integrated WiFi interface or is equipped with a supported WiFi USB-dongle.
+
+### General RPi Headless Setup
 
 You need a microSD card that has a single FAT32 partition. If you have used a microSD card in a RPi before then it is **not** in a usable state. Rather you need to remove the existing partitions and replace them with a new single one. On Windows this can be done using the command line tool `diskpart` that comes with Windows.
 
