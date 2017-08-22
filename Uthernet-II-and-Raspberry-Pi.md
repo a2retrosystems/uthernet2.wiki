@@ -86,7 +86,7 @@ sudo systemctl disable dhcpcd
 In order to activate IPv4 traffic forwarding in the Linux Kernel enter
  
 ```
-sudo nano /etc/sysctl.d/local.conf
+sudo nano /etc/sysctl.conf
 ```
 
 Remove the `#` from the line below, then save and exit.
