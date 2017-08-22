@@ -45,20 +45,6 @@ The output needs to contain an IPv4 address after `inet addr`. Open a second SSH
 
 It's a good idea to note down the WiFi IPv4 address of the RPi for further SSH connections.
 
-Now finalize the general RPi setup by entering
-
-```
-sudo raspi-config
-```
-
-Choose `Advanced Options` and then `Expand Filesystem`. Choose to reboot now when asked so. Wait for the reboot, connect and login again. Then enter
-
-```
-df -h
-```
-
-The line `/dev/root` needs to show a `Size` roughly matching the size of the microSD card.
-
 Finally bring your list of software repositories up to date with
 
 ```
