@@ -4,7 +4,7 @@ The following chapters will lead you step-by-step to fully leverage the potentia
 
 ### General RPi Headless Setup
 
-Download the last [Rasbian Jessie Lite](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2017-07-05/2017-07-05-raspbian-jessie-lite.zip) image. Use [Etcher](https://etcher.io/) to Flash the Rasbian image to a microSD card.
+Download the [Rasbian Jessie Lite 2017-04-10](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2017-04-10/2017-04-10-raspbian-jessie-lite.zip) image. Use [Etcher](https://etcher.io/) to Flash the Rasbian image to a microSD card.
 
 Eject the microSD card and insert it again to have the new file system (named `boot`) recognized. Create an empty file named `ssh` (without any file name extension) in the root directory of that `boot` file system. Unmount the file system (on Windows do _Safely Remove_), eject the microSD card once more and insert it into the RPi.
 
