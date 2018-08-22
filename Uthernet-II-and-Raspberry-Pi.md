@@ -152,7 +152,7 @@ if [ "$TERM" = "vt100" ]; then
 fi
 ```
 
-Download `ip65.dsk`from [IP65 Releases](https://github.com/oliverschmidt/ip65/releases) and make the disk image accessible from your enhanced //e or IIgs. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
+Download `ip65.dsk`from [IP65 Releases](https://github.com/cc65/ip65/releases) and make the disk image accessible from your enhanced //e or IIgs. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
 
 RPi shell access use cases fall into two categories:
 
