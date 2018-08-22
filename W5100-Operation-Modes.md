@@ -1,4 +1,4 @@
-The [W5100](http://www.wiznet.co.kr/product-item/w5100/) offers up to 4 'sockets' allowing to specify the operation mode for each socket individually. 
+The [W5100](https://www.wiznet.io/product-item/w5100/) offers up to 4 'sockets' allowing to specify the operation mode for each socket individually. 
 
 ### MAC-Raw
 
