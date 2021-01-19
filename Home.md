@@ -1,7 +1,5 @@
 ### Uthernet II
 
-[[Uthernet II Reviewer's Guide]]
-
 [[Uthernet II and Raspberry Pi]]
 
 ### WIZnet W5100
