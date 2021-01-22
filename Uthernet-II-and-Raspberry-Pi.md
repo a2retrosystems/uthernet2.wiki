@@ -4,44 +4,36 @@ The following chapters will lead you step-by-step to fully leverage the potentia
 
 ### General RPi Headless Setup
 
-Download the [Rasbian Jessie Lite 2017-04-10](https://downloads.raspberrypi.org/raspbian_lite/images/raspbian_lite-2017-04-10/2017-04-10-raspbian-jessie-lite.zip) image. Use [Etcher](https://etcher.io/) to Flash the Rasbian image to a microSD card.
+Download the [Raspberry Pi Imager](https://www.raspberrypi.org/software/) and use it to write the latest _Raspberry Pi OS Lite (32-bit)_ to a microSD card.
 
-Eject the microSD card and insert it again to have the new file system (named `boot`) recognized. Create an empty file named `ssh` (without any file name extension) in the root directory of that `boot` file system. Unmount the file system (on Windows do _Safely Remove_), eject the microSD card once more and insert it into the RPi.
+Eject the microSD card and insert it again to have the new file system recognized. Create two files in the root directory of that file system:
 
-The RPi has to be connected onetime with an Ethernet cable to your network. You need to know the IPv4 address it gets from your DHCP server. There are two options to learn that IPv4 address:
-* Your DHCP server (usually running on your WAN router) allows you to look up the IPv4 addresses it has provided. The RPi should show up as `raspberrypi`.
-* You attach a display onetime to the HDMI port of the RPi. At the end of the boot the RPi displays a message saying `My IP address is <addr>`.
-
-After you powered on the RPi and know its IPv4 address you connect to that address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
-
-In order to connect the RPi to your WiFi network enter
+1. An empty file named `ssh` (without any file name extension)
+2. A file `wpa_supplicant.conf` with the content below - of course replacing `<my_country>`, `<my_ssid>` and `<my_password>` with your values (`<my_country`> means its _alpha-2 code_ - see e.g. [Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-1#Current_codes))
 
 ```
-sudo nano /etc/wpa_supplicant/wpa_supplicant.conf
-```
+ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
+update_config=1
+country=<my_country>
 
-Add the lines below (replacing `<my_ssid>` and `<my_password>` with your values of course).
-
-```
 network={
-    ssid="<my_ssid>"
-    psk="<my_password>"
+ ssid="<my_ssid>"
+ psk="<my_password>"
 }
 ```
 
-Save the file with `Ctrl-O`, `Enter` and exit nano with `Ctrl-X`. Then activate your change with
+Eject the microSD card once more, insert it into the RPi and power on the RPi. After some time the green LED stops blinking, then check if the RPi IPv4 address can be determined by mDNS with
 
 ```
-sudo wpa_cli reconfigure
+ping -4 raspberrypi.local
 ```
 
-Wait a few seconds to allow the RPi to join your WiFi network. Then enter
+If that works, note down the IPv4 address given. If it doesn't work, there are other options to find out the RPi IPv4 address including:
 
-```
-ifconfig wlan0
-```
+* Your DHCP server (usually running on your WAN router) allows you to look up the IPv4 addresses it has provided. The RPi should show up as `raspberrypi`.
+* You attach a display onetime to the HDMI port of the RPi. At the end of the boot the RPi displays a message saying `My IP address is <addr>`.
 
-The output needs to contain an IPv4 address after `inet addr`. Open a second SSH connection to that address and login. Now you're done with the Ethernet connection. Close the first SSH connection and disconnect the Ethernet cable.
+After you know its IPv4 address you connect to that address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
 
 It's a good idea to note down the WiFi IPv4 address of the RPi for further SSH connections.
 
@@ -55,25 +47,11 @@ sudo apt-get update
 
 ### Wireless Bridge
 
-First install the _Proxy ARP & Route Daemon_ and a DHCP Relay Agent with
-
-```
-sudo apt-get install parprouted dhcp-helper
-```
-
-Jessie comes with the new network manager _DHCP Client Daemon_ (DHCPCD) that is unfortunately incompatible with the usual way to configure the network (incl. setting up a wireless bridge). Fortunately there's usually no need at all for DHCPCD so turn it off by entering 
-
-```
-sudo systemctl disable dhcpcd
-```
-
-In order to activate IPv4 traffic forwarding in the Linux Kernel enter
- 
 ```
 sudo nano /etc/sysctl.conf
 ```
 
-Remove the `#` from the line below, then save and exit.
+Remove the `#` from the line below, then save (`Ctrl-O`, Enter) and exit (Ctrl-X).
 
 ```
 net.ipv4.ip_forward=1
