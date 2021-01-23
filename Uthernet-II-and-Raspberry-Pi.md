@@ -4,12 +4,13 @@ The following chapters will lead you step-by-step to fully leverage the potentia
 
 ### General RPi Headless Setup
 
-Download the [Raspberry Pi Imager](https://www.raspberrypi.org/software/) and use it to write the latest _Raspberry Pi OS Lite (32-bit)_ to a microSD card.
+Download the [Raspberry Pi Imager](https://www.raspberrypi.org/software/) and use it to write the _Raspberry Pi OS Lite (32-bit)_ to a microSD card.
 
-Eject the microSD card and insert it again to have the new file system recognized. Create two files in the root directory of that file system:
+Eject the microSD card and insert it again to have the new file system recognized. Do three things in the root directory of that file system:
 
-1. An empty file named `ssh` (without any file name extension)
-2. A file `wpa_supplicant.conf` with the content below - of course replacing `<my_country>`, `<my_ssid>` and `<my_password>` with your values (`<my_country`> means its _alpha-2 code_ - see e.g. [Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-1#Current_codes))
+* Add ` ipv6.disable=1` to the single line in the file `cmdline.txt`.
+* Create an empty file named `ssh` (without any file name extension).
+* Create a file `wpa_supplicant.conf` with the content below - of course replacing `<my_country>`, `<my_ssid>` and `<my_password>` with your values (`<my_country`> means its _alpha-2 code_ - see e.g. [Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-1#Current_codes))
 
 ```
 ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
@@ -22,78 +23,84 @@ network={
 }
 ```
 
-Eject the microSD card once more, insert it into the RPi and power on the RPi. After some time the green LED stops blinking, then check if the RPi IPv4 address can be determined by mDNS with
+Eject the microSD card once more, insert it into the RPi and power on the RPi. After some time the microSD card activity LED slows down significantly, then check if the RPi IPv4 address can be determined by mDNS with
 
 ```
-ping -4 raspberrypi.local
+ping raspberrypi.local
 ```
 
-If that works, note down the IPv4 address given. If it doesn't work, there are other options to find out the RPi IPv4 address including:
+If that works for you, note down the IPv4 address given. If it doesn't work, there are other options to find out the RPi IPv4 address including:
 
 * Your DHCP server (usually running on your WAN router) allows you to look up the IPv4 addresses it has provided. The RPi should show up as `raspberrypi`.
 * You attach a display onetime to the HDMI port of the RPi. At the end of the boot the RPi displays a message saying `My IP address is <addr>`.
 
-After you know its IPv4 address you connect to that address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
+Connect to the RPi via its IPv4 address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
 
-It's a good idea to note down the WiFi IPv4 address of the RPi for further SSH connections.
-
-Finally bring your list of software repositories up to date with
+Bring up the _Raspberry Pi Software Configuration Tool_ with
 
 ```
-sudo apt-get update
+sudo raspi-config
 ```
+
+Select _1 System Options_ -> _S4 Hostname_ and change the hostname from `raspberrypi` to `apple2`. Select _5 Localisation Options_ -> _L2 Timezone_ and select your timezone. Then select _<Finish>_ to quit and choose _<Yes>_ to reboot.
+
+If mDNS works for you, you can from now on connect to the RPi via `apple2.local`. Otherwise continue to connect to it via its IPv4 address.
 
 **Note**: Like every computer running Linux the RPi doesn't like to be just powered off. So either get into the habit of shutting it down cleanly via `sudo halt` or simply keep it powered on all of the time. If you consider both options as a no-go then at least make sure to backup your microSD card after you have configured everything your way. On Windows this can be done using [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/files/latest/download).
 
-### Wireless Bridge
+Make sure your RPi is up to date with
+
+```
+sudo apt update
+sudo apt upgrade
+```
+
+### NAT Router
+
+Enable IPv4 packet forwarding with 
 
 ```
 sudo nano /etc/sysctl.conf
 ```
 
-Remove the `#` from the line below, then save (`Ctrl-O`, Enter) and exit (Ctrl-X).
+Remove the `#` from the line below, then save (`Ctrl-O`, Enter) and exit (`Ctrl-X`).
 
 ```
 net.ipv4.ip_forward=1
 ```
 
-Now configure the DHCP Relay Agent with
+Provide a static IPv4 address for the Ethernet interface with
 
 ```
-sudo nano /etc/default/dhcp-helper
+sudo nano /etc/dhcpcd.conf
 ```
 
-Change the single line into the one below to have it contact your DHCP server via broadcasts on your WiFi network, then save and exit.
+Add the lines below, then save and exit.
 
 ```
-DHCPHELPER_OPTS="-b wlan0"
+interface eth0
+static ip_address=10.10.10.10/8
 ```
 
-Then reconfigure your network setup by entering
+Install, activate and configure _Dnsmasq_, a lightweight DHCP and DNS server, with
 
 ```
-sudo nano /etc/network/interfaces
+sudo apt install dnsmasq
+sudo systemctl enable dnsmasq
+sudo nano /etc/dnsmasq.conf
 ```
 
-Delete the **whole** content, `copy` the content below into your clipboard and `paste` it into the SSH client, then save and exit. 
+Add the lines below, then save and exit.
 
 ```
-auto lo
-iface lo inet loopback
+interface=eth0
+dhcp-range=10.10.10.1,10.10.10.9,24h
+```
 
-auto eth0
-allow-hotplug eth0
-iface eth0 inet manual
+Activate the NAT routing with
 
-auto wlan0
-allow-hotplug wlan0
-iface wlan0 inet dhcp
-wpa-conf /etc/wpa_supplicant/wpa_supplicant.conf
-  post-up /usr/sbin/parprouted eth0 wlan0
-  post-down /usr/bin/killall /usr/sbin/parprouted
-  # clone the dhcp-allocated IP to eth0 so dhcp-helper will relay for the correct subnet
-  post-up /sbin/ip addr add $(/sbin/ip addr show wlan0 | perl -wne 'm|^\s+inet (.*)/| && print $1')/32 dev eth0
-  post-down /sbin/ifdown eth0
+```
+sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE
 ```
 
 Finally reboot with
@@ -104,16 +111,14 @@ sudo reboot
 
 Now use an Ethernet cable to connect your Apple II directly to the RPi.
 
-Apple II TCP/IP software behaves like it were directly connected to your Ethernet network. Check it out with the Contiki web browser. Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible from your enhanced //e or IIgs. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`.
-
-You can find background information on the wireless bridge on [Bridging Network Connections with Proxy ARP](https://wiki.debian.org/BridgeNetworkConnectionsProxyArp).
+Apple II TCP/IP software behaves like it were directly connected to your Ethernet network. Check it out with the Contiki web browser. Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to your Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`.
 
 ### Linux Shell Access
 
-The Apple II can't support the strong encryption used by SSH. Therefore you have to enable unencrypted shell access via Telnet by entering
+The Apple II can't support the strong encryption used by SSH. Therefore you have to enable unencrypted shell access via Telnet with
 
 ```
-sudo apt-get install telnetd
+sudo apt install telnetd
 ```
 
 Limit the output to a VT100 terminal to 7-bit ASCII characters with 
@@ -130,7 +135,7 @@ if [ "$TERM" = "vt100" ]; then
 fi
 ```
 
-Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible from your enhanced //e or IIgs. Run `TELNET65`, enter the IPv4 address of the RPi and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
+Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to your Apple II. Run `TELNET65`, enter `10.10.10.10` and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
 
 RPi shell access use cases fall into two categories:
 
@@ -142,7 +147,7 @@ RPi shell access use cases fall into two categories:
 
     * Run the _Midnight Commander_:
 
-        First install it with `sudo apt-get install mc`. Run it with `mc`. Use `ESC`+`1` to `ESC`+`0` for F1 to F10.
+        First install it with `sudo apt install mc`. Run it with `mc`. Use `ESC`+`1` to `ESC`+`0` for F1 to F10.
 
 * Access to remote resources like
 
@@ -150,7 +155,7 @@ RPi shell access use cases fall into two categories:
 
     * Surf the web with _w3m_:
 
-        First install it with `sudo apt-get install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
+        First install it with `sudo apt install w3m`. Run it with `w3m <url>`. Read the [w3m MANUAL](http://w3m.sourceforge.net/MANUAL).
 
     * Download files from the web with `wget <url>`
 
@@ -165,7 +170,7 @@ You can find background information on [Telnet65](https://github.com/cc65/ip65/w
 Sooner or later you want to have access to the files on the RPi. From Windows this is best done using the SMB protocol. First install SAMBA with
 
 ```
-sudo apt-get install samba
+sudo apt install samba
 ```
 
 Then allow the user `pi` to access files via the SMB protocol with
@@ -195,9 +200,9 @@ Save and exit. Then activate your change with
 sudo systemctl restart smbd
 ```
 
-On Windows enter `\\<IPv4 address of the RPi>\pi` in your _Run_ or _Search_ box. When asked for the credential to connect with enter `<IPv4 address of the RPi>\pi` as user and `raspberry` as password. Now you have access to the directory `/home/pi`on the RPi.
+On Windows enter `\\<RPi IPv4 address>\pi` in your _Run_ or _Search_ box. When asked for the credential to connect with enter `<RPi IPv4 address>\pi` as user and `raspberry` as password. Now you have access to the directory `/home/pi` on the RPi.
 
-You can map a drive letter to `\\<IPv4 address of the RPi>\pi` and use the _Windows Credential Manager_ to store the credential for future one-click access.
+You can map a drive letter to `\\<RPi IPv4 address>\pi` and use the _Windows Credential Manager_ to store the credential for future one-click access.
 
 ### Virtual ProDOS Drive
 
