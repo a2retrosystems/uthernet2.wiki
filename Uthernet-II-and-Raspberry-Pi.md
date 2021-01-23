@@ -42,7 +42,9 @@ Bring up the _Raspberry Pi Software Configuration Tool_ with
 sudo raspi-config
 ```
 
-Select _1 System Options_ -> _S4 Hostname_ and change the hostname from `raspberrypi` to `apple2`. Select _5 Localisation Options_ -> _L2 Timezone_ and select your timezone. Then select _<Finish>_ to quit and choose _<Yes>_ to reboot.
+* Select _1 System Options_ -> _S4 Hostname_ and change the hostname from `raspberrypi` to `apple2`.
+* Select _5 Localisation Options_ -> _L2 Timezone_ and select your timezone.
+* Select _Finish_ to quit and choose _Yes_ to reboot.
 
 If mDNS works for you, you can from now on connect to the RPi via `apple2.local`. Otherwise continue to connect to it via its IPv4 address.
 
