@@ -36,6 +36,12 @@ If that works for you, note down the IPv4 address given. If it doesn't work, the
 
 Connect to the RPi via its IPv4 address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
 
+Get rid of the SSH warning by changing the password with
+
+```
+sudo passwd pi
+```
+
 Bring up the _Raspberry Pi Software Configuration Tool_ with
 
 ```
@@ -148,6 +154,12 @@ Add the lines below, then save and exit.
 if [ "$TERM" = "vt100" ]; then
     export LANG=C
 fi
+```
+
+Remove the _Message of the Day_ with
+
+```
+sudo rm /etc/motd
 ```
 
 Create an autologin script for user `pi` with
