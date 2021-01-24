@@ -18,8 +18,8 @@ update_config=1
 country=<my_country>
 
 network={
- ssid="<my_ssid>"
- psk="<my_password>"
+    ssid="<my_ssid>"
+    psk="<my_password>"
 }
 ```
 
@@ -48,9 +48,9 @@ sudo raspi-config
 
 If mDNS works for you, you can from now on connect to the RPi via `apple2.local`. Otherwise continue to connect to it via its IPv4 address.
 
-**Note**: Like every computer running Linux the RPi doesn't like to be just powered off. So either get into the habit of shutting it down cleanly via `sudo halt` or simply keep it powered on all of the time. If you consider both options as a no-go then at least make sure to backup your microSD card after you have configured everything your way. On Windows this can be done using [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/files/latest/download).
+**Note**: Like every computer running Linux, the RPi doesn't like to be just powered off. So either get into the habit of shutting it down cleanly via `sudo halt` or simply keep it powered on all of the time. If you consider both options as a no-go then at least make sure to backup your microSD card after you have configured everything your way. On Windows this can be done using [Win32DiskImager](https://sourceforge.net/projects/win32diskimager/files/latest/download).
 
-Make sure your RPi is up to date with
+Make sure the RPi is up to date with
 
 ```
 sudo apt update
@@ -96,40 +96,53 @@ Add the lines below, then save and exit.
 
 ```
 interface=eth0
-dhcp-range=10.10.10.1,10.10.10.9,24h
+dhcp-range=10.162.162.162,10.162.162.162,2m
 ```
 
-Activate the NAT routing with
+Activate NAT (and forwarding of incoming TCP connections on ports 23, 80 and 6502 to the Apple II) with
 
 ```
 sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE
+sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp -m multiport --dports 23,80,6502 -j DNAT --to 10.162.162.162
 ```
 
-Finally reboot with
+Reboot with
 
 ```
 sudo reboot
 ```
 
-Now use an Ethernet cable to connect your Apple II directly to the RPi.
+Use an Ethernet cable to connect the Apple II directly to the RPi. Apple II TCP/IP software behaves like it were directly connected to your network. Check it out with the Contiki web browser.
 
-Apple II TCP/IP software behaves like it were directly connected to your Ethernet network. Check it out with the Contiki web browser. Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to your Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`.
+Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to your Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`. The key combination `Ctrl`+`C` quits the web browser. Find more information at the [Contiki Wiki](https://github.com/oliverschmidt/contiki/wiki/Apple-II).
 
 ### Linux Shell Access
 
-The Apple II can't support the strong encryption used by SSH. Therefore you have to enable unencrypted shell access via Telnet with
+The Apple II can't support the strong encryption used by SSH. Therefore you have to install Telnet for unencrypted shell access with
 
 ```
 sudo apt install telnetd
 ```
 
-Limit the output to a VT100 terminal to 7-bit ASCII characters with 
+Limit Telnet access to connections from the Apple II with
+
+```
+sudo nano /etc/hosts.deny
+```
+
+Add the line below, then save and exit.
+
+```
+in.telnetd: ALL EXCEPT 10.162.162.162
+```
+
+Limit the output to VT100 terminals to 7-bit ASCII characters with 
 
 ```
 nano .profile
 ```
 
-Add the following lines.
+Add the lines below, then save and exit.
 
 ```
 if [ "$TERM" = "vt100" ]; then
@@ -137,7 +150,50 @@ if [ "$TERM" = "vt100" ]; then
 fi
 ```
 
-Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to your Apple II. Run `TELNET65`, enter `10.10.10.10` and use the default port. Login as user `pi` with the password `raspberry`. The key combination `Open Apple`+`Q` quits the current connection.
+Create an autologin script for user `pi` with
+
+```
+sudo nano /usr/local/bin/autologin
+```
+
+Add the lines below, then save and exit.
+
+```
+#!/bin/sh
+/bin/login -f pi
+```
+
+Make the script executable with
+
+```
+sudo chmod +x /usr/local/bin/autologin
+```
+
+Activate the autologin with
+
+```
+sudo nano /etc/inetd.conf
+```
+
+Find the line below
+
+```
+telnet          stream  tcp     nowait  telnetd /usr/sbin/tcpd  /usr/sbin/in.telnetd
+```
+
+and change it into the line below, then save and exit.
+
+```
+telnet          stream  tcp     nowait  root    /usr/sbin/tcpd  /usr/sbin/in.telnetd -L /usr/local/bin/autologin
+```
+
+Reboot with
+
+```
+sudo reboot
+```
+
+Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to your Apple II. Run `TELNET65`, enter `10.10.10.10` and use the default port. The key combination `Open Apple`+`Q` quits the current connection. Find more information at the [IP65 Wiki](https://github.com/cc65/ip65/wiki/Telnet65).
 
 RPi shell access use cases fall into two categories:
 
@@ -164,8 +220,6 @@ RPi shell access use cases fall into two categories:
     * Read and write emails with _Mutt_ or _Alpine_
 
     * Read and write Usenet articles with _tin_ or _slrn_
-
-You can find background information on [Telnet65](https://github.com/cc65/ip65/wiki/Telnet65).
 
 ### File Access
 
