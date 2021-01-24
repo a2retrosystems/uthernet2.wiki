@@ -136,7 +136,7 @@ Add the line below, then save and exit.
 in.telnetd: ALL EXCEPT 10.162.162.162
 ```
 
-Limit the output to VT100 terminals to 7-bit ASCII characters with 
+Limit VT100 terminal output to 7-bit ASCII characters with 
 
 ```
 nano .profile
