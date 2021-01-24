@@ -114,7 +114,7 @@ sudo reboot
 
 Use an Ethernet cable to connect the Apple II directly to the RPi. Apple II TCP/IP software behaves like it were directly connected to your network. Check it out with the Contiki web browser.
 
-Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to the Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`. The key combination `Ctrl`+`C` quits the web browser. Find more information in the [Contiki Wiki](https://github.com/oliverschmidt/contiki/wiki/Apple-II).
+Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to the Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`. Use `Ctrl`+`C` to quit the web browser. Find more information in the [Contiki Wiki](https://github.com/oliverschmidt/contiki/wiki/Apple-II).
 
 ### Linux Shell Access
 
@@ -193,7 +193,7 @@ Reboot with
 sudo reboot
 ```
 
-Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to the Apple II. Run `TELNET65`, enter `10.10.10.10` and use the default port. The key combination `Open Apple`+`Q` quits the current connection. Find more information in the [IP65 Wiki](https://github.com/cc65/ip65/wiki/Telnet65).
+Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to the Apple II. Run `TELNET65`, enter `10.10.10.10` and use the default port. Use `Open Apple`+`Q` to quit the current connection. Find more information in the [IP65 Wiki](https://github.com/cc65/ip65/wiki/Telnet65).
 
 RPi shell access use cases fall into two categories:
 
