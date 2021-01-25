@@ -8,7 +8,7 @@ Download the [Raspberry Pi Imager](https://www.raspberrypi.org/software/) and us
 
 Eject the microSD card and insert it again to have the new file system recognized. Do three things in the root directory of that file system:
 
-* Add ` ipv6.disable=1` to the single line in the file `cmdline.txt`.
+* Add `ipv6.disable=1` to the single line in the file `cmdline.txt`.
 * Create an empty file named `ssh` (without any file name extension).
 * Create a file `wpa_supplicant.conf` with the content below - of course replacing `<my_country>`, `<my_ssid>` and `<my_password>` with your values (`<my_country`> means its _alpha-2 code_ - see e.g. [Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-1#Current_codes))
 
@@ -102,14 +102,22 @@ Add the lines below, then save and exit.
 
 ```
 interface=eth0
-dhcp-range=10.162.162.162,10.162.162.162,2m
+dhcp-range=10.20.30.40,10.20.30.40,2m
 ```
 
 Activate NAT (and forwarding of incoming TCP connections on ports 23, 80 and 6502 to the Apple II) with
 
 ```
 sudo iptables -t nat -A POSTROUTING -o wlan0 -j MASQUERADE
-sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp -m multiport --dports 23,80,6502 -j DNAT --to 10.162.162.162
+sudo iptables -t nat -A PREROUTING -i wlan0 -p tcp -m multiport --dports 23,80,6502 -j DNAT --to 10.20.30.40
+```
+
+Install and use NAT persistence with
+
+```
+echo iptables-persistent iptables-persistent/autosave_v4 boolean true | sudo debconf-set-selections
+echo iptables-persistent iptables-persistent/autosave_v6 boolean false | sudo debconf-set-selections
+sudo apt install iptables-persistent
 ```
 
 Reboot with
@@ -139,7 +147,7 @@ sudo nano /etc/hosts.deny
 Add the line below, then save and exit.
 
 ```
-in.telnetd: ALL EXCEPT 10.162.162.162
+in.telnetd: ALL EXCEPT 10.20.30.40
 ```
 
 Limit VT100 terminal output to 7-bit ASCII characters with 
