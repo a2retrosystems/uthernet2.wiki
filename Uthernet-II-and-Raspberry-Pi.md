@@ -130,6 +130,8 @@ Use an Ethernet cable to connect the Apple II directly to the RPi. Apple II TCP/
 
 Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to the Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`. Use `Ctrl`+`C` to quit the web browser. Find more information in the [Contiki Wiki](https://github.com/oliverschmidt/contiki/wiki/Apple-II).
 
+**Note**: When you want to connect to a server type program on the Apple II (like the Contiki web server or the Contiki Telnet server) you can't use the IPv4 address shown on the Apple II (`10.20.30.40`). Rather you have to connect to the WiFi IPv4 address of the RPi (the one you connect to with the SSH client). By default these connections are limited to the TCP ports `23`, `80` and `6502`.
+
 ### Linux Shell Access
 
 The Apple II can't support the strong encryption used by SSH. Therefore you have to install Telnet for unencrypted shell access with
