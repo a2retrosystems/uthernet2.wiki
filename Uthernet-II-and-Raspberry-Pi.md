@@ -1,5 +1,3 @@
-The Uthernet II and the Raspberry Pi form a great team. Maybe you own an Uthenet II and are looking for ways to expand its capabilities. Or maybe you are interested in the Apple II & Raspberry Pi combo and are looking for a way to connect them in a more straightforward way than with two serial interfaces, two serial cables and two USB-2-Serial dongles.
-
 The following chapters will lead you step-by-step to fully leverage the potential of combining the Uthernet II with the Raspberry Pi. They presume that the Raspberry Pi (RPi) has either an integrated WiFi interface or is equipped with a supported WiFi USB-dongle.
 
 ### General RPi Headless Setup
@@ -130,7 +128,7 @@ Use an Ethernet cable to connect the Apple II directly to the RPi. Apple II TCP/
 
 Download `contiki-apple2.zip` from [Contiki Releases](https://github.com/oliverschmidt/contiki/releases) and extract `contiki-apple2.po` or `contiki-apple2-1.dsk`. Make the disk image accessible to the Apple II. First run `ETHCONFI.SYSTEM`, then `IPCONFIG.SYSTEM` and finally `WEBBROWS.SYSTEM`. Use `Ctrl`+`C` to quit the web browser. Find more information in the [Contiki Wiki](https://github.com/oliverschmidt/contiki/wiki/Apple-II).
 
-**Note**: When you want to connect to a server type program on the Apple II (like the Contiki web server or the Contiki Telnet server) you can't use the IPv4 address shown on the Apple II (`10.20.30.40`). Rather you have to connect to the WiFi IPv4 address of the RPi (the one you connect to with the SSH client). By default these connections are limited to the TCP ports `23`, `80` and `6502`.
+**Note**: When you want to connect to a server type program on the Apple II (like the Contiki web server or the Contiki Telnet server) you can't use the IPv4 address shown on the Apple II (`10.20.30.40`). Rather you have to connect to the WiFi IPv4 address of the RPi (the one you connect to with the SSH client). By default these connections are limited to TCP ports `23`, `80` and `6502`.
 
 ### Linux Shell Access
 
@@ -215,7 +213,7 @@ Reboot with
 sudo reboot
 ```
 
-Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to the Apple II. Run `TELNET65`, enter `10.10.10.10` and use the default port. Use `Open Apple`+`Q` to quit the current connection. Find more information in the [IP65 Wiki](https://github.com/cc65/ip65/wiki/Telnet65).
+Download `ip65-apple2.zip`from [IP65 Releases](https://github.com/cc65/ip65/releases) and extract `ip65.dsk`. Make the disk image accessible to the Apple II. Run `TELNET65`, enter `10.10.10.10` as hostname and use the default port. Use `Open Apple`+`Q` to quit the current connection. Find more information in the [IP65 Wiki](https://github.com/cc65/ip65/wiki/Telnet65).
 
 RPi shell access use cases fall into two categories:
 
