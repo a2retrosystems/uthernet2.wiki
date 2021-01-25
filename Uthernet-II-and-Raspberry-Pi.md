@@ -88,11 +88,10 @@ interface eth0
 static ip_address=10.10.10.10/8
 ```
 
-Install, activate and configure _Dnsmasq_, a lightweight DHCP and DNS server, with
+Install and configure _Dnsmasq_, a lightweight DHCP and DNS server, with
 
 ```
 sudo apt install dnsmasq
-sudo systemctl enable dnsmasq
 sudo nano /etc/dnsmasq.conf
 ```
 
@@ -204,7 +203,7 @@ telnet          stream  tcp     nowait  telnetd /usr/sbin/tcpd  /usr/sbin/in.tel
 and change it into the line below, then save and exit.
 
 ```
-telnet          stream  tcp     nowait  root    /usr/sbin/tcpd  /usr/sbin/in.telnetd -L /usr/local/bin/autologin
+telnet          stream  tcp     nowait  root    /usr/sbin/tcpd  /usr/sbin/in.telnetd    -L /usr/local/bin/autologin
 ```
 
 Reboot with
