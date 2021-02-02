@@ -7,3 +7,5 @@ The following pages will lead you step-by-step to fully leverage the potential o
 [Linux Shell Access](https://github.com/a2retrosystems/uthernet2/wiki/Linux-Shell-Access)
 
 [Virtual Epson Printer](https://github.com/a2retrosystems/uthernet2/wiki/Virtual-Epson-Printer)
+
+[Physical Printer](https://github.com/a2retrosystems/uthernet2/wiki/Physical-Printer)
