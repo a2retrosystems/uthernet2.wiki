@@ -1,24 +1,13 @@
 Install all prerequisites of the virtual Epson printer with
 
 ```
-sudo apt install libpng-dev imagemagick libsdl1.2-dev libsdl-image1.2-dev libhpdf-dev
+sudo apt install git libpng-dev imagemagick libsdl1.2-dev libsdl-image1.2-dev libhpdf-dev
 ```
 
-Install Git which is necessary get source code from GitHub with
-
-```
-sudo apt install git
-```
-
-Get the source code of the virtual Epson printer from GitHub with
+Download the virtual Epson printer, build it and install it with
 
 ```
 sudo git clone https://github.com/RWAP/PrinterToPDF /usr/local/src/PrinterToPDF
-```
-
-Build the virtual Epson printer from the source code with
-
-```
 sudo make -C /usr/local/src/PrinterToPDF prefix=/usr/local install
 ```
 
