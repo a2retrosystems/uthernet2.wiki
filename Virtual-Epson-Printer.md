@@ -27,3 +27,5 @@ Now you can convert `my_file` with Epson printer data into a PDF document placed
 ```
 printerToPDF -o /home/pi -f font2/Epson-Standard.C16 <my_file>
 ```
+
+Find more information in the [PrinterToPDF README](https://github.com/RWAP/PrinterToPDF).
