@@ -22,7 +22,7 @@ Build the virtual Epson printer from the source code with
 sudo make -C /usr/local/src/PrinterToPDF prefix=/usr/local install
 ```
 
-Now you can convert `<my_file>` with Epson printer data into a PDF document placed in `/home/pi/pdf` with
+Now you can convert `<my_file>` containing Epson printer data into a PDF document placed in `/home/pi/pdf` with
 
 ```
 printerToPDF -o /home/pi -f font2/Epson-Standard.C16 <my_file>
