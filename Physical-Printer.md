@@ -32,7 +32,7 @@ List available printers with
 lpstat -p
 ```
 
-Set the default printer with - replacing `<printer>` with the name of an available printer
+Set the default printer with the command below - replacing `<printer>` with the name of an available printer
 
 ```
 lpoptions -d <printer>
