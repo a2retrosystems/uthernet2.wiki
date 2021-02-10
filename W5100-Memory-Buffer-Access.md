@@ -4,7 +4,7 @@ In 6502 machines the W5100 is accessed using its indirect bus interface. This in
 
 ### Copy Split
 
-If it is necessary or desired to have the interface to the upper layers being based on a receive/send buffer and one can afford the memory for a little more code than it is appropriate to check in advance if receive/send will require a wraparound and in that case split the copy from/to the buffer into two copy operations. That approach is used in all WIZnet code and described in the W5100 Datasheet.
+If it is necessary or desired to have the interface to the upper layers being based on a receive/send buffer and one can afford the memory for a little more code than it is appropriate to check in advance if receive/send will require a wraparound and in that case split the copy from/to the buffer into two copy operations. That approach is used in all WIZnet code and described in the W5100 Datasheet. I implemented it in pretty optimized 6502 code for the Contiki/IP65 MAC-Raw mode driver located in [w5100.s](https://github.com/cc65/ip65/blob/master/drivers/w5100.s) - however the copy split technique is in general applicable to all W5100 operation modes.
 
 ### Shadow Register
 
