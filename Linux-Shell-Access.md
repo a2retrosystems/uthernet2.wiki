@@ -30,12 +30,6 @@ if [ "$TERM" = "vt100" ]; then
 fi
 ```
 
-Remove the _Message of the Day_ with
-
-```
-sudo rm /etc/motd
-```
-
 Create an autologin script for user `pi` with
 
 ```
