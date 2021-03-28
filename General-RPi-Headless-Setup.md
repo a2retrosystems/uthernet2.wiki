@@ -36,6 +36,12 @@ Get rid of the SSH warning by changing the password with
 sudo passwd pi
 ```
 
+Remove the _Message of the Day_ with
+
+```
+sudo rm /etc/motd
+```
+
 Bring up the _Raspberry Pi Software Configuration Tool_ with
 
 ```
