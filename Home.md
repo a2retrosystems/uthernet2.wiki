@@ -11,3 +11,5 @@
 [[W5100 Hardware Detection]]
 
 [[W5100 Shared Access]]
+
+[[Virtual W5100 with DNS]]
