@@ -13,13 +13,7 @@ If that works for you, note down the IPv4 address given. If it doesn't work, the
 * Your DHCP server (usually running on your WAN router) allows you to look up the IPv4 addresses it has provided. The RPi should show up as `raspberrypi`.
 * You attach a display onetime to the HDMI port of the RPi. At the end of the boot the RPi displays a message saying `My IP address is <addr>`.
 
-Connect to the RPi via its IPv4 address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html). Login as user `pi` with the password `raspberry`.
-
-Get rid of the SSH warning by changing the password with
-
-```
-sudo passwd pi
-```
+Connect to the RPi via its IPv4 address with an SSH client. On Windows this is best done using [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html).
 
 Remove the _Message of the Day_ with
 
@@ -34,7 +28,6 @@ sudo raspi-config
 ```
 
 * Select `1 System Options`-> `S4 Hostname` and change the hostname from `raspberrypi` to `apple2`.
-* Select `5 Localisation Options` -> `L2 Timezone` and select your timezone.
 * Select `<Finish>` to quit and choose `<Yes>` to reboot.
 
 If mDNS works for you, you can from now on connect to the RPi via `apple2.local`. Otherwise continue to connect to it via its IPv4 address.
