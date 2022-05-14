@@ -1,21 +1,6 @@
 Download the [Raspberry Pi Imager](https://www.raspberrypi.org/software/) and use it to write the _Raspberry Pi OS Lite (32-bit)_ to a microSD card.
 
-Eject the microSD card and insert it again to have the new file system recognized. Do three things in the root directory of that file system:
-
-* Add `ipv6.disable=1` to the single line in the file `cmdline.txt`.
-* Create an empty file named `ssh` (without any file name extension).
-* Create a file `wpa_supplicant.conf` with the content below - of course replacing `<my_country>`, `<my_ssid>` and `<my_password>` with your values (`<my_country`> means its _alpha-2 code_ - see e.g. [Wikipedia](https://en.wikipedia.org/wiki/ISO_3166-1#Current_codes))
-
-```
-ctrl_interface=DIR=/var/run/wpa_supplicant GROUP=netdev
-update_config=1
-country=<my_country>
-
-network={
-    ssid="<my_ssid>"
-    psk="<my_password>"
-}
-```
+Eject the microSD card and insert it again to have the new file system recognized, then add `ipv6.disable=1` to the single line in the file `cmdline.txt`.
 
 Eject the microSD card once more, insert it into the RPi and power on the RPi. After some time the microSD card activity LED slows down significantly, then check if the RPi IPv4 address can be determined by mDNS with
 
