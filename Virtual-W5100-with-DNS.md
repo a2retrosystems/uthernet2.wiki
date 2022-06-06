@@ -4,7 +4,7 @@ Such a forwarding is way easier to implement and/or may be much more compatible 
 
 Typical Apple II applications use DHCP and DNS to gather the necessary local and remote IP address information. Then they use some UDP/TCP-based transport protocol for their actual data transfer needs. DHCP is especially problematic in certain emulation environments. One solution is to implement a full virtual network environment incl. virtual DHCP server, but that is a pretty heavy-handed approach.
 
-Here an alternative solution is presented, that implies that the Apple II application is aware of the virtual W5100 and limits its operations to UDP/TCP mode.
+Here, an alternative solution is presented, that implies that the Apple II application is aware of the virtual W5100 and limits its operations to UDP/TCP mode.
 
 ### DHCP Operation
 
